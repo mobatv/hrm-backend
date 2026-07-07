@@ -2,9 +2,11 @@ const mongoose = require('mongoose');
 
 const employeeSchema = new mongoose.Schema({
   fullName: { type: String, required: true },
-  email: { type: String, required: true, unique: true },
+  username: { type: String, required: true, unique: true },
+  password: { type: String, required: true },
+  role: { type: String, enum: ['Admin', 'Employee'], default: 'Employee' },
   availability: {
-    monday: { type: [String], default: [] }, // Lưu mảng các ca: ['Ca 1', 'Ca 2']
+    monday: { type: [String], default: [] },
     tuesday: { type: [String], default: [] },
     wednesday: { type: [String], default: [] },
     thursday: { type: [String], default: [] },
